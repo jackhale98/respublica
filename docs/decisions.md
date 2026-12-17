@@ -121,7 +121,7 @@ Budgets, enforced in CI so growth is caught long before a limit:
 
 | Where | Budget |
 |---|---|
-| Built site (`tools/check_site.py`) | 300 MB total (250 MB until decision 75), 10,000 files (half of Cloudflare Pages' 20,000 should we ever move), 5 MB per file, 400 KB of HTML per page (450 KB for `/about/`, decision 72), 60 KB of JavaScript loaded up front per page |
+| Built site (`tools/check_site.py`) | 300 MB total (250 MB until decision 75), 50,000 files (half of Cloudflare's 100,000 on the Workers Paid plan, decision 77; 10,000 until then), 5 MB per file, 400 KB of HTML per page (450 KB for `/about/`, decision 72), 60 KB of JavaScript loaded up front per page |
 | Repository (`make verify`) | 40 MB per raw file, 300 MB of raw files in total, 20 MB per data file |
 
 At launch the site is about 7 MB in about 250 files; a reader page is 13–17 KB
@@ -1888,3 +1888,19 @@ true` in `site/site.config.json` the policy allows that script's source and
 `tools/check_site.py` allows exactly those two sources. It is the only
 script loaded from another site, and the About page says so under Privacy.
 Turning it off in the dashboard and setting the flag to false removes both.
+
+## 77. The file budget on the Workers Paid plan
+
+The project owner moved the Cloudflare account to the Workers Paid plan.
+Of the site's budgets, only the file count followed a limit of the free
+plan: 10,000 files, half of its 20,000 files per deploy, with the site at
+9,983. On the paid plan the limit is 100,000 files, so the budget in
+`tools/check_site.py` is now 50,000, half of it, as before. Nothing else
+changes. The 25 MiB file limit is the same on both plans; the budgets for
+one file (5 MB), one page (400 KB of HTML, 60 KB of scripts up front) and
+the whole site (300 MB) are ours, for readers on slow connections; the raw
+budgets follow GitHub's limits, not Cloudflare's; and the site stays static
+(decision 44). Design rules that kept the count low (one page per work or
+paper, per-page data files) still stand for speed and simplicity, but a
+feature that needs more pages is no longer held back by the host.
+

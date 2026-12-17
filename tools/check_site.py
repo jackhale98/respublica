@@ -10,7 +10,7 @@ Enforces the security baseline and completeness:
   * every internal link points to a page that exists, and every #fragment
     to an id on that page;
   * every segment ref in texts/ and cases/ is rendered as an element id;
-  * the build stays inside the free-tier budgets below.
+  * the build stays inside the hosting budgets below.
 """
 
 from __future__ import annotations
@@ -44,11 +44,11 @@ ANALYTICS_ON = bool(json.loads((ROOT / "site" / "site.config.json").read_text(en
     "cloudflare_web_analytics"))
 ANALYTICS_CSP = {"https://static.cloudflareinsights.com", "https://cloudflareinsights.com"}
 
-# Free-tier budgets (docs/decisions.md 15, 44). Cloudflare static assets:
-# 20,000 files and 25 MiB per file on the free plan. Budgets sit well inside
-# so growth is caught early.
+# Hosting budgets (docs/decisions.md 15, 44, 77). Cloudflare static assets on
+# the Workers Paid plan: 100,000 files and 25 MiB per file. Budgets sit well
+# inside so growth is caught early.
 BUDGET_TOTAL_BYTES = 300 * 2**20  # decision 75
-BUDGET_FILES = 10_000
+BUDGET_FILES = 50_000  # half the paid plan's 100,000 (decision 77)
 BUDGET_FILE_BYTES = 5 * 2**20
 BUDGET_PAGE_HTML_BYTES = 400 * 2**10
 # The about page lists every source, one line each; the owner allows it more
